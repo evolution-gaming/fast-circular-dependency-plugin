@@ -1,7 +1,16 @@
 {
-  "name": "@evolution-gaming/fast-circular-dependency-plugin",
-  "version": "2.0.1",
-  "description": "",
+  "name": "@evolutiongaming/fast-circular-dependency-plugin",
+  "version": "2.0.2",
+  "description": "fast-circular-dependency-plugin detects circular dependencies in webpack 5 bundles",
+  "keywords": [
+    "webpack",
+    "webpack-plugin",
+    "circular",
+    "dependency",
+    "dependencies",
+    "cycle",
+    "detect"
+  ],
   "main": "build/index.js",
   "type": "module",
   "files": [
@@ -10,10 +19,24 @@
     "build/index.js.map"
   ],
   "types": "build/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test": "jest",
     "lint": "npx eslint **/*.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "prepack": "npm run build"
   },
   "author": {
     "name": "Evolution Gaming",
@@ -22,6 +45,10 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/evolution-gaming/fast-circular-dependency-plugin.git"
+  },
+  "homepage": "https://github.com/evolution-gaming/fast-circular-dependency-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/evolution-gaming/fast-circular-dependency-plugin/issues"
   },
   "license": "ISC",
   "peerDependencies": {
